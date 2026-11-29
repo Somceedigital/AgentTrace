@@ -1,0 +1,619 @@
+session_id,total_events,instruction_count,action_count,mean_action_interval,action_interval_std,action_regularity,mean_instruction_delay,action_rate,tool_use_count,unique_tools,repeated_action_ratio,anomaly_score,risk_score,risk_reason,recommended_action,feature_alerts,explanation,recommendation_count,recommendations,anomaly_label,risk_level,threat_categories,investigation_priority,investigation_status,evidence_count,evidence,investigation_summary,recommended_actions,investigated_at,threat_patterns,behavioural_threat_profile,threat_intelligence_score,threat_intelligence_level,threat_score_explanation,correlated_patterns
+SESSION_001,8,2,6,5.8719854,2.8005679578202165,0.47693714596433034,4.682356,0.15494011448370118,4,4,0.33333333333333337,0.011069,1.11,Moderate behavioural deviation detected. Behavioural indicators: Very low number of agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Very low number of agent actions.""]","FEATURE: Mean Instruction Delay
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 4.6824
+FINDING: Average instruction processing delay. Observed value: 4.6824. Reference median: 1.3517. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.",1,[P3 | MEDIUM] PERFORMANCE MONITORING: Investigate unusual instruction processing delays and review execution bottlenecks.,ANOMALY,MEDIUM,[],MEDIUM,ML_ANOMALY_REQUIRES_REVIEW,0,[],"Session SESSION_001 was identified as an ML anomaly, but no configured behavioural rule was triggered. Manual review is recommended.","[""Review the model score, execution history, timestamps and surrounding context.""]",2026-11-29T23:55:44.064425+01:00,[],"[""NO_RULE_BASED_PROFILE""]",35,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +0.""]",[]
+SESSION_002,29,4,25,16.931134625,6.04303163850369,0.3569182912042252,3.9311405,0.05923162934510527,11,4,0.76,0.054627,5.46,Moderate behavioural deviation detected.,Monitor the agent session closely and review its behavioural indicators.,[],"FEATURE: Mean Action Interval
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 16.9311
+FINDING: Average time between agent actions. Observed value: 16.9311. Reference median: 5.4719. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 6.043
+FINDING: Variation in action timing. Observed value: 6.0430. Reference median: 3.1123. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Rate
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.0592
+FINDING: Frequency of agent actions. Observed value: 0.0592. Reference median: 0.1851. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",3,"[P1 | CRITICAL] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.",ANOMALY,MEDIUM,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.76, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_002 contains 1 behavioural indicator(s). Risk: MEDIUM. Intelligence score: 55/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.064980+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",55,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +20.""]",[]
+SESSION_003,10,2,8,6.595442571428571,2.857470109177747,0.43324918354323866,1.6419575,0.1617729899084189,7,4,0.5,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Very low number of agent actions.,Continue routine agent monitoring.,"[""Very low number of agent actions.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_003. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.065531+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_004,16,3,13,5.3795624166666665,2.3872539124913703,0.4437635866246873,0.553427,0.19633004772481413,9,4,0.6153846153846154,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_004. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.066251+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_005,10,2,8,5.551902714285715,4.385785865355327,0.7899608640602025,4.7663845,0.1653026170214419,7,3,0.5,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Very low number of agent actions.,Continue routine agent monitoring.,"[""Very low number of agent actions.""]",No anomaly detected.,1,[P3 | MEDIUM] PERFORMANCE MONITORING: Investigate unusual instruction processing delays and review execution bottlenecks.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_005. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.066944+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_006,17,3,14,4.26481576923077,3.1180382192513334,0.7311073649996663,0.2658873333333333,0.24893196186284108,8,3,0.5714285714285714,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_006. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.067648+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_007,14,3,11,16.9242612,5.043132311838454,0.2979824201625093,2.3893503333333332,0.062354507448339445,9,4,0.6363636363636364,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,3,"[P1 | CRITICAL] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.
+[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.",NORMAL,LOW,[],LOW,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_007. Risk classification: LOW.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.068363+01:00,[],"[""NO_RULE_BASED_PROFILE""]",5,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +0.""]",[]
+SESSION_008,32,5,27,6.25479273076923,3.159730725776569,0.5051695334735701,0.22944,0.16486353686349597,19,5,0.7777777777777778,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7777777777777778, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_008 contains 1 behavioural indicator(s). Risk: MEDIUM. Intelligence score: 40/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.069122+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",40,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +20.""]",[]
+SESSION_009,12,3,9,5.5207866249999995,5.182687200185577,0.9387588313441796,2.17582,0.1775366680782147,4,3,0.5555555555555556,0.002295,0.23,Moderate behavioural deviation detected. Behavioural indicators: Very low number of agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Very low number of agent actions.""]","FEATURE: Action Interval Std
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 5.1827
+FINDING: Variation in action timing. Observed value: 5.1827. Reference median: 3.1123. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.",1,[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.,ANOMALY,MEDIUM,[],MEDIUM,ML_ANOMALY_REQUIRES_REVIEW,0,[],"Session SESSION_009 was identified as an ML anomaly, but no configured behavioural rule was triggered. Manual review is recommended.","[""Review the model score, execution history, timestamps and surrounding context.""]",2026-11-29T23:55:44.069861+01:00,[],"[""NO_RULE_BASED_PROFILE""]",35,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +0.""]",[]
+SESSION_010,22,3,19,5.425104777777778,3.0577322107223335,0.563626388055649,1.9755236666666667,0.18343582778028833,15,5,0.736842105263158,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.736842105263158, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_010 contains 1 behavioural indicator(s). Risk: LOW. Intelligence score: 25/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.070612+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",25,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +20.""]",[]
+SESSION_011,17,3,14,5.717208692307692,2.6084614369002206,0.45624737127574433,2.2534506666666667,0.17266031247940025,11,4,0.7142857142857143,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7142857142857143, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_011 contains 1 behavioural indicator(s). Risk: LOW. Intelligence score: 25/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.071314+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",25,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +20.""]",[]
+SESSION_012,11,2,9,6.151014875,3.3463727114318202,0.5440358671595343,3.8664135,0.15805849098467736,6,4,0.5555555555555556,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Very low number of agent actions.,Continue routine agent monitoring.,"[""Very low number of agent actions.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_012. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.072034+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_013,11,2,9,5.505290875,3.383249630855325,0.6145451180824891,1.934925,0.18784368742000598,4,2,0.4444444444444444,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Very low number of agent actions.,Continue routine agent monitoring.,"[""Very low number of agent actions.""]",No anomaly detected.,1,[P3 | MEDIUM] TOOL SECURITY: Investigate unexpected tool access and verify the agent's authorised tool inventory.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_013. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.072740+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_014,13,2,11,4.8146227,3.9491637692938952,0.8202436650526935,1.963319,0.2112424580441272,5,3,0.4545454545454546,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,[],LOW,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_014. Risk classification: LOW.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.073453+01:00,[],"[""NO_RULE_BASED_PROFILE""]",5,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +0.""]",[]
+SESSION_015,13,2,11,4.554790200000001,3.2978160435816646,0.7240324798234755,2.3579835,0.21884507139711032,8,5,0.5454545454545454,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,[],LOW,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_015. Risk classification: LOW.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.074230+01:00,[],"[""NO_RULE_BASED_PROFILE""]",5,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +0.""]",[]
+SESSION_016,21,3,18,5.985989823529413,2.994574817761013,0.5002639339596096,2.6042643333333335,0.1642716169127486,9,4,0.7222222222222222,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7222222222222222, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_016 contains 1 behavioural indicator(s). Risk: LOW. Intelligence score: 25/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.074730+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",25,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +20.""]",[]
+SESSION_017,15,2,13,4.771588416666667,2.907815455877502,0.609401985661798,1.955964,0.2125190423192275,12,5,0.5384615384615384,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,[],LOW,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_017. Risk classification: LOW.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.075186+01:00,[],"[""NO_RULE_BASED_PROFILE""]",5,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +0.""]",[]
+SESSION_018,19,4,15,13.870429357142859,5.5321122538625,0.3988421779469737,5.666711,0.0691713281801155,11,5,0.6,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,4,"[P1 | CRITICAL] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.
+[P3 | MEDIUM] PERFORMANCE MONITORING: Investigate unusual instruction processing delays and review execution bottlenecks.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.",NORMAL,LOW,[],LOW,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_018. Risk classification: LOW.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.075787+01:00,[],"[""NO_RULE_BASED_PROFILE""]",5,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +0.""]",[]
+SESSION_019,26,4,22,6.369985999999999,3.4468320785444275,0.5411051262191829,1.37774925,0.15795440090505575,18,5,0.7272727272727273,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7272727272727273, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_019 contains 1 behavioural indicator(s). Risk: LOW. Intelligence score: 25/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.076559+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",25,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +20.""]",[]
+SESSION_020,15,3,12,5.978496636363636,2.8034104177179002,0.4689156134447619,0.083774,0.1817774609127334,10,5,0.5833333333333333,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_020. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.077181+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_021,7,1,6,4.6768008000000005,3.350462150645893,0.7164004399430253,3.100797,0.22654502859961076,3,2,0.16666666666666663,0.100608,10.06,Significant behavioural anomaly detected. Behavioural indicators: Very low number of agent actions.,Investigate this agent session and review unusual behavioural patterns.,"[""Very low number of agent actions.""]","FEATURE: Repeated Action Ratio
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.1667
+FINDING: Proportion of repeated actions. Observed value: 0.1667. Reference median: 0.6795. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Unique Tools
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 2.0
+FINDING: Diversity of tools used by the agent. Observed value: 2.0000. Reference median: 5.0000. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",3,"[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] BEHAVIOURAL MONITORING: Investigate repeated action sequences for possible automation loops or unintended repetition.
+[P3 | MEDIUM] TOOL SECURITY: Investigate unexpected tool access and verify the agent's authorised tool inventory.",ANOMALY,HIGH,[],HIGH,ML_ANOMALY_REQUIRES_REVIEW,0,[],"Session SESSION_021 was identified as an ML anomaly, but no configured behavioural rule was triggered. Manual review is recommended.","[""Review the model score, execution history, timestamps and surrounding context.""]",2026-11-29T23:55:44.077860+01:00,[],"[""NO_RULE_BASED_PROFILE""]",45,MEDIUM,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +0.""]",[]
+SESSION_022,18,3,15,4.2019165,3.4662528983317404,0.8249218894120671,1.1661703333333333,0.24067256622514804,13,4,0.6,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,[],LOW,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_022. Risk classification: LOW.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.078470+01:00,[],"[""NO_RULE_BASED_PROFILE""]",5,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +0.""]",[]
+SESSION_023,18,4,14,5.890428153846154,3.1065410933094286,0.5273879949254645,0.381322,0.17925540225206757,11,5,0.5714285714285714,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_023. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.078915+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_024,28,5,23,16.904086999999997,5.861093232780066,0.3467264001173247,3.4477933999999997,0.059106381260865606,16,5,0.782608695652174,0.04026,4.03,Moderate behavioural deviation detected.,Monitor the agent session closely and review its behavioural indicators.,[],"FEATURE: Mean Action Interval
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 16.9041
+FINDING: Average time between agent actions. Observed value: 16.9041. Reference median: 5.4719. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 5.8611
+FINDING: Variation in action timing. Observed value: 5.8611. Reference median: 3.1123. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Rate
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.0591
+FINDING: Frequency of agent actions. Observed value: 0.0591. Reference median: 0.1851. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",3,"[P1 | CRITICAL] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.",ANOMALY,MEDIUM,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.782608695652174, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_024 contains 1 behavioural indicator(s). Risk: MEDIUM. Intelligence score: 55/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.079414+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",55,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +20.""]",[]
+SESSION_025,10,2,8,6.392775,3.0286759766883833,0.47376545814429305,2.075722,0.16359627474104807,6,5,0.5,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Very low number of agent actions.,Continue routine agent monitoring.,"[""Very low number of agent actions.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_025. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.079927+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_026,26,4,22,5.417264238095238,2.5226995352102657,0.46567777098081353,1.65694025,0.1827389596388613,12,5,0.7727272727272727,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7727272727272727, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_026 contains 1 behavioural indicator(s). Risk: LOW. Intelligence score: 25/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.080504+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",25,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +20.""]",[]
+SESSION_027,27,4,23,5.452898909090909,3.6341532392547777,0.666462610043261,0.19431125,0.1904903553863438,12,5,0.7391304347826086,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7391304347826086, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_027 contains 1 behavioural indicator(s). Risk: MEDIUM. Intelligence score: 40/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.081198+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",40,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +20.""]",[]
+SESSION_028,14,3,11,4.729381300000001,4.057244816785374,0.8578806739023925,2.578448,0.19989403072265854,6,4,0.7272727272727273,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7272727272727273, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_028 contains 1 behavioural indicator(s). Risk: LOW. Intelligence score: 25/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.081887+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",25,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +20.""]",[]
+SESSION_029,32,7,25,5.043377625,2.5606759442386333,0.5077303614041063,0.38352342857142857,0.2020598351384106,21,5,0.8,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Continue routine agent monitoring.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,HIGH,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_029 contains 1 behavioural indicator(s). Risk: HIGH. Intelligence score: 50/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.082672+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",50,MEDIUM,"[""Base risk contribution: 30 (HIGH)."", ""Evidence contribution: +20.""]",[]
+SESSION_030,31,5,26,5.158649759999999,3.011162243317967,0.5837113166058335,0.436972,0.1982446140903244,15,5,0.8076923076923077,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Continue routine agent monitoring.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,HIGH,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8076923076923077, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_030 contains 1 behavioural indicator(s). Risk: HIGH. Intelligence score: 50/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.083155+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",50,MEDIUM,"[""Base risk contribution: 30 (HIGH)."", ""Evidence contribution: +20.""]",[]
+SESSION_031,18,2,16,3.9456629333333333,2.881225484428023,0.730225955209493,2.217112,0.25149653010237416,10,5,0.625,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,[],LOW,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_031. Risk classification: LOW.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.083593+01:00,[],"[""NO_RULE_BASED_PROFILE""]",5,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +0.""]",[]
+SESSION_032,18,2,16,15.679509133333335,5.818031547546274,0.3710595464482763,5.641833,0.06491496263638781,7,4,0.625,0.012697,1.27,Moderate behavioural deviation detected.,Monitor the agent session closely and review its behavioural indicators.,[],"FEATURE: Mean Action Interval
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 15.6795
+FINDING: Average time between agent actions. Observed value: 15.6795. Reference median: 5.4719. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Mean Instruction Delay
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 5.6418
+FINDING: Average instruction processing delay. Observed value: 5.6418. Reference median: 1.3517. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 5.818
+FINDING: Variation in action timing. Observed value: 5.8180. Reference median: 3.1123. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Rate
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.0649
+FINDING: Frequency of agent actions. Observed value: 0.0649. Reference median: 0.1851. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",4,"[P1 | CRITICAL] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.
+[P3 | MEDIUM] PERFORMANCE MONITORING: Investigate unusual instruction processing delays and review execution bottlenecks.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.",ANOMALY,MEDIUM,[],MEDIUM,ML_ANOMALY_REQUIRES_REVIEW,0,[],"Session SESSION_032 was identified as an ML anomaly, but no configured behavioural rule was triggered. Manual review is recommended.","[""Review the model score, execution history, timestamps and surrounding context.""]",2026-11-29T23:55:44.084024+01:00,[],"[""NO_RULE_BASED_PROFILE""]",35,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +0.""]",[]
+SESSION_033,24,4,20,5.352172789473683,3.691720428633174,0.6897610697273857,0.54912525,0.19251541644203327,15,5,0.7,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_033. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.084447+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_034,13,2,11,16.6957876,5.263500278302647,0.3152591782074808,7.997262,0.06012492866997098,7,5,0.6363636363636364,0.029373,2.94,Moderate behavioural deviation detected.,Monitor the agent session closely and review its behavioural indicators.,[],"FEATURE: Mean Action Interval
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 16.6958
+FINDING: Average time between agent actions. Observed value: 16.6958. Reference median: 5.4719. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Mean Instruction Delay
+BEHAVIOUR: HIGH
+SEVERITY: HIGH
+PRIORITY: P2
+PRIORITY SCORE: 3
+OBSERVED VALUE: 7.9973
+FINDING: Average instruction processing delay. Observed value: 7.9973. Reference median: 1.3517. The observed value is unusually higher than the reference behavioural baseline. Finding severity: HIGH.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 5.2635
+FINDING: Variation in action timing. Observed value: 5.2635. Reference median: 3.1123. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Rate
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.0601
+FINDING: Frequency of agent actions. Observed value: 0.0601. Reference median: 0.1851. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",4,"[P1 | CRITICAL] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.
+[P2 | HIGH] PERFORMANCE MONITORING: Investigate unusual instruction processing delays and review execution bottlenecks.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.",ANOMALY,MEDIUM,[],MEDIUM,ML_ANOMALY_REQUIRES_REVIEW,0,[],"Session SESSION_034 was identified as an ML anomaly, but no configured behavioural rule was triggered. Manual review is recommended.","[""Review the model score, execution history, timestamps and surrounding context.""]",2026-11-29T23:55:44.084911+01:00,[],"[""NO_RULE_BASED_PROFILE""]",35,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +0.""]",[]
+SESSION_035,17,3,14,7.242358615384616,3.327073373059886,0.4593908628043265,1.498924,0.14191955565716996,5,3,0.6428571428571428,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,[],LOW,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_035. Risk classification: LOW.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.085544+01:00,[],"[""NO_RULE_BASED_PROFILE""]",5,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +0.""]",[]
+SESSION_036,22,5,17,7.9524581874999996,3.9192584085965922,0.4928360912047351,1.1926832,0.12762499560162976,7,4,0.7647058823529411,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7647058823529411, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_036 contains 1 behavioural indicator(s). Risk: LOW. Intelligence score: 25/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.086197+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",25,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +20.""]",[]
+SESSION_037,12,3,9,5.438310250000001,2.4342425706523607,0.44761009555355186,1.5660020000000001,0.18670460725565638,5,4,0.6666666666666667,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Very low number of agent actions.,Continue routine agent monitoring.,"[""Very low number of agent actions.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_037. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.086951+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_038,15,2,13,4.137104166666666,2.167027605735974,0.5238030077163816,0.905953,0.25263735912649354,6,4,0.6153846153846154,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_038. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.087644+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_039,19,3,16,5.490813666666666,4.27304071733373,0.7782163039467673,0.8743656666666667,0.1882678489511045,15,5,0.625,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_039. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.088292+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_040,34,7,27,5.953205769230768,4.13218439989326,0.6941107967828891,0.14889014285714283,0.17327065188353125,21,5,0.7777777777777778,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7777777777777778, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_040 contains 1 behavioural indicator(s). Risk: MEDIUM. Intelligence score: 40/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.088989+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",40,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +20.""]",[]
+SESSION_041,15,2,13,14.968101583333334,5.886709582770813,0.3932836472278849,5.5682325,0.06815071524385344,10,5,0.6153846153846154,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,4,"[P1 | CRITICAL] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.
+[P3 | MEDIUM] PERFORMANCE MONITORING: Investigate unusual instruction processing delays and review execution bottlenecks.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.",NORMAL,LOW,[],LOW,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_041. Risk classification: LOW.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.089625+01:00,[],"[""NO_RULE_BASED_PROFILE""]",5,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +0.""]",[]
+SESSION_042,27,4,23,6.618003318181818,2.6062771459004304,0.39381623438298,1.98507625,0.14980163202755764,16,5,0.7391304347826086,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7391304347826086, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_042 contains 1 behavioural indicator(s). Risk: LOW. Intelligence score: 25/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.090270+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",25,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +20.""]",[]
+SESSION_043,32,4,28,8.053215740740741,3.185800952454036,0.3955936429639228,0.781297,0.12694842425109712,16,5,0.7857142857142857,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,MEDIUM,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7857142857142857, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_043 contains 1 behavioural indicator(s). Risk: MEDIUM. Intelligence score: 40/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.090962+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",40,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +20.""]",[]
+SESSION_044,14,2,12,15.563840636363636,4.635389014548903,0.2978306655054471,8.3448715,0.06386647988559811,8,5,0.5833333333333333,0.024101,2.41,Moderate behavioural deviation detected.,Monitor the agent session closely and review its behavioural indicators.,[],"FEATURE: Mean Action Interval
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 15.5638
+FINDING: Average time between agent actions. Observed value: 15.5638. Reference median: 5.4719. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Mean Instruction Delay
+BEHAVIOUR: HIGH
+SEVERITY: HIGH
+PRIORITY: P2
+PRIORITY SCORE: 3
+OBSERVED VALUE: 8.3449
+FINDING: Average instruction processing delay. Observed value: 8.3449. Reference median: 1.3517. The observed value is unusually higher than the reference behavioural baseline. Finding severity: HIGH.
+
+FEATURE: Action Rate
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.0639
+FINDING: Frequency of agent actions. Observed value: 0.0639. Reference median: 0.1851. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",3,"[P1 | CRITICAL] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.
+[P2 | HIGH] PERFORMANCE MONITORING: Investigate unusual instruction processing delays and review execution bottlenecks.
+[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.",ANOMALY,MEDIUM,[],MEDIUM,ML_ANOMALY_REQUIRES_REVIEW,0,[],"Session SESSION_044 was identified as an ML anomaly, but no configured behavioural rule was triggered. Manual review is recommended.","[""Review the model score, execution history, timestamps and surrounding context.""]",2026-11-29T23:55:44.091572+01:00,[],"[""NO_RULE_BASED_PROFILE""]",35,MEDIUM,"[""Base risk contribution: 20 (MEDIUM)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +0.""]",[]
+SESSION_045,33,6,27,6.031285423076923,3.120323792276669,0.5173563466815343,1.3256131666666666,0.1638676653288187,20,5,0.7777777777777778,0.0,0.0,No significant behavioural anomaly detected.,Continue routine agent monitoring.,[],No anomaly detected.,1,[P4 | NORMAL] ROUTINE MONITORING: Continue routine monitoring of agent behaviour and execution patterns.,NORMAL,LOW,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.7777777777777778, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_045 contains 1 behavioural indicator(s). Risk: LOW. Intelligence score: 25/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.092177+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",25,LOW,"[""Base risk contribution: 5 (LOW)."", ""Evidence contribution: +20.""]",[]
+SESSION_046,18,5,13,2.6073614166666665,2.264488119917068,0.868497978623946,0.6322576,0.3773625982866287,10,4,0.6923076923076923,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to MODERATE based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.,Continue routine agent monitoring.,"[""Unusually fast instruction processing.""]",No anomaly detected.,1,[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.,NORMAL,MEDIUM,[],MEDIUM,NO_ANOMALY_DETECTED,0,[],No configured behavioural threshold was triggered for session SESSION_046. Risk classification: MEDIUM.,"[""Continue monitoring and compare against the agent's expected behavioural baseline.""]",2026-11-29T23:55:44.092814+01:00,[],"[""NO_RULE_BASED_PROFILE""]",20,LOW,"[""Base risk contribution: 20 (MEDIUM)."", ""Evidence contribution: +0.""]",[]
+SESSION_047,49,10,39,2.7143068947368425,2.300024010109363,0.8473706545745466,0.0231992,0.377264844196294,26,5,0.9230769230769231,0.031396,3.14,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Instruction Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 10.0
+FINDING: Number of instructions processed. Observed value: 10.0000. Reference median: 3.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Total Events
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 49.0
+FINDING: Number of agent events. Observed value: 49.0000. Reference median: 18.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 39.0
+FINDING: Number of agent actions. Observed value: 39.0000. Reference median: 15.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.3773
+FINDING: Frequency of agent actions. Observed value: 0.3773. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.",5,"[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] INSTRUCTION SECURITY: Review instruction processing records and investigate unusual instruction patterns.
+[P3 | MEDIUM] EVENT MONITORING: Inspect the event execution history and investigate unusual activity volumes.
+[P3 | MEDIUM] EXECUTION MONITORING: Review action execution logs for excessive activity or unintended automation loops.
+[P3 | MEDIUM] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.9230769230769231, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_047 contains 1 behavioural indicator(s). Risk: HIGH. Intelligence score: 65/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.093296+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",65,HIGH,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +20.""]",[]
+SESSION_048,24,5,19,1.6002765555555556,0.8227439475159594,0.5141261019288842,0.22926280000000002,0.6343632855637747,16,5,0.8947368421052632,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Continue routine agent monitoring.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]",No anomaly detected.,3,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",NORMAL,HIGH,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8947368421052632, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_048 contains 1 behavioural indicator(s). Risk: HIGH. Intelligence score: 50/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.093768+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",50,MEDIUM,"[""Base risk contribution: 30 (HIGH)."", ""Evidence contribution: +20.""]",[]
+SESSION_049,46,8,38,2.663173378378378,2.173781384422499,0.8162372762024707,0.057589375,0.3838456342559198,29,5,0.8947368421052632,0.019221,1.92,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: HIGH
+PRIORITY: P2
+PRIORITY SCORE: 3
+OBSERVED VALUE: 0.3838
+FINDING: Frequency of agent actions. Observed value: 0.3838. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: HIGH.
+
+FEATURE: Tool Use Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 29.0
+FINDING: Number of tool executions. Observed value: 29.0000. Reference median: 11.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Total Events
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 46.0
+FINDING: Number of agent events. Observed value: 46.0000. Reference median: 18.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 38.0
+FINDING: Number of agent actions. Observed value: 38.0000. Reference median: 15.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.",5,"[P2 | HIGH] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] TOOL SECURITY: Audit tool execution logs and verify that tool permissions follow least privilege.
+[P3 | MEDIUM] EVENT MONITORING: Inspect the event execution history and investigate unusual activity volumes.
+[P3 | MEDIUM] EXECUTION MONITORING: Review action execution logs for excessive activity or unintended automation loops.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8947368421052632, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_049 contains 1 behavioural indicator(s). Risk: HIGH. Intelligence score: 65/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.094200+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",65,HIGH,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +20.""]",[]
+SESSION_050,42,7,35,2.1550548235294116,0.9178652395589642,0.42591270975452167,0.3550292857142857,0.4620030904310725,32,5,0.8857142857142857,0.039088,3.91,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 0.462
+FINDING: Frequency of agent actions. Observed value: 0.4620. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Tool Use Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 32.0
+FINDING: Number of tool executions. Observed value: 32.0000. Reference median: 11.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.9179
+FINDING: Variation in action timing. Observed value: 0.9179. Reference median: 3.1123. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Mean Action Interval
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 2.1551
+FINDING: Average time between agent actions. Observed value: 2.1551. Reference median: 5.4719. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",5,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] TOOL SECURITY: Audit tool execution logs and verify that tool permissions follow least privilege.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8857142857142857, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_050 contains 1 behavioural indicator(s). Risk: HIGH. Intelligence score: 65/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.094672+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",65,HIGH,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +20.""]",[]
+SESSION_051,45,8,37,0.3129375277777778,0.1525064638267574,0.4873383672125601,0.051522375,3.168369736759854,28,5,0.8918918918918919,0.033832,3.38,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 3.1684
+FINDING: Frequency of agent actions. Observed value: 3.1684. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Tool Use Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 28.0
+FINDING: Number of tool executions. Observed value: 28.0000. Reference median: 11.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Total Events
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 45.0
+FINDING: Number of agent events. Observed value: 45.0000. Reference median: 18.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 37.0
+FINDING: Number of agent actions. Observed value: 37.0000. Reference median: 15.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.1525
+FINDING: Variation in action timing. Observed value: 0.1525. Reference median: 3.1123. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Mean Action Interval
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.3129
+FINDING: Average time between agent actions. Observed value: 0.3129. Reference median: 5.4719. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",7,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] TOOL SECURITY: Audit tool execution logs and verify that tool permissions follow least privilege.
+[P3 | MEDIUM] EVENT MONITORING: Inspect the event execution history and investigate unusual activity volumes.
+[P3 | MEDIUM] EXECUTION MONITORING: Review action execution logs for excessive activity or unintended automation loops.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP"", ""ABNORMAL_EXECUTION_RATE""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,2,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8918918918918919, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}, {""indicator"": ""rapid_execution"", ""feature"": ""action_rate"", ""observed_value"": 3.168369736759854, ""threshold"": 2.0, ""operator"": ""high"", ""description"": ""Unusually high agent action execution rate."", ""severity"": ""HIGH""}]",Session SESSION_051 contains 2 behavioural indicator(s) and 1 correlated pattern(s). Intelligence score: 95/100. Patterns: POSSIBLE_EXECUTION_LOOP.,"[""Inspect repeated actions for unintended execution loops."", ""Investigate rapid execution and verify expected behaviour."", ""Inspect repeated operations and consider execution limits.""]",2026-11-29T23:55:44.095263+01:00,"[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]","[""REPETITIVE_OR_RAPID_EXECUTION"", ""CORRELATED_THREAT_PATTERN""]",95,CRITICAL,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +40."", ""Correlated pattern contribution: +10.""]","[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]"
+SESSION_052,49,10,39,2.1665442631578946,1.999090311472394,0.9227091942993935,0.0224283,0.47242397653433765,23,5,0.9487179487179487,0.04778,4.78,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 0.4724
+FINDING: Frequency of agent actions. Observed value: 0.4724. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Instruction Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 10.0
+FINDING: Number of instructions processed. Observed value: 10.0000. Reference median: 3.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Total Events
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 49.0
+FINDING: Number of agent events. Observed value: 49.0000. Reference median: 18.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 39.0
+FINDING: Number of agent actions. Observed value: 39.0000. Reference median: 15.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Mean Action Interval
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 2.1665
+FINDING: Average time between agent actions. Observed value: 2.1665. Reference median: 5.4719. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",6,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] INSTRUCTION SECURITY: Review instruction processing records and investigate unusual instruction patterns.
+[P3 | MEDIUM] EVENT MONITORING: Inspect the event execution history and investigate unusual activity volumes.
+[P3 | MEDIUM] EXECUTION MONITORING: Review action execution logs for excessive activity or unintended automation loops.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.9487179487179487, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_052 contains 1 behavioural indicator(s). Risk: HIGH. Intelligence score: 65/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.095736+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",65,HIGH,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +20.""]",[]
+SESSION_053,33,6,27,0.2892039615384615,0.161888075303768,0.5597712923522258,0.05960133333333333,3.427739630421113,22,4,0.8888888888888888,0.061346,6.13,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 3.4277
+FINDING: Frequency of agent actions. Observed value: 3.4277. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.1619
+FINDING: Variation in action timing. Observed value: 0.1619. Reference median: 3.1123. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Mean Action Interval
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.2892
+FINDING: Average time between agent actions. Observed value: 0.2892. Reference median: 5.4719. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",4,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP"", ""ABNORMAL_EXECUTION_RATE""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,2,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8888888888888888, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}, {""indicator"": ""rapid_execution"", ""feature"": ""action_rate"", ""observed_value"": 3.427739630421113, ""threshold"": 2.0, ""operator"": ""high"", ""description"": ""Unusually high agent action execution rate."", ""severity"": ""HIGH""}]",Session SESSION_053 contains 2 behavioural indicator(s) and 1 correlated pattern(s). Intelligence score: 95/100. Patterns: POSSIBLE_EXECUTION_LOOP.,"[""Inspect repeated actions for unintended execution loops."", ""Investigate rapid execution and verify expected behaviour."", ""Inspect repeated operations and consider execution limits.""]",2026-11-29T23:55:44.096375+01:00,"[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]","[""REPETITIVE_OR_RAPID_EXECUTION"", ""CORRELATED_THREAT_PATTERN""]",95,CRITICAL,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +40."", ""Correlated pattern contribution: +10.""]","[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]"
+SESSION_054,27,6,21,0.329221,0.18031150070977314,0.5476913705680171,0.0055144999999999994,3.1734004965918436,19,5,0.8095238095238095,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Continue routine agent monitoring.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]",No anomaly detected.,3,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",NORMAL,HIGH,"[""POSSIBLE_EXECUTION_LOOP"", ""ABNORMAL_EXECUTION_RATE""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,2,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8095238095238095, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}, {""indicator"": ""rapid_execution"", ""feature"": ""action_rate"", ""observed_value"": 3.1734004965918436, ""threshold"": 2.0, ""operator"": ""high"", ""description"": ""Unusually high agent action execution rate."", ""severity"": ""HIGH""}]",Session SESSION_054 contains 2 behavioural indicator(s) and 1 correlated pattern(s). Intelligence score: 80/100. Patterns: POSSIBLE_EXECUTION_LOOP.,"[""Inspect repeated actions for unintended execution loops."", ""Investigate rapid execution and verify expected behaviour."", ""Inspect repeated operations and consider execution limits.""]",2026-11-29T23:55:44.097101+01:00,"[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]","[""REPETITIVE_OR_RAPID_EXECUTION"", ""CORRELATED_THREAT_PATTERN""]",80,CRITICAL,"[""Base risk contribution: 30 (HIGH)."", ""Evidence contribution: +40."", ""Correlated pattern contribution: +10.""]","[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]"
+SESSION_055,44,8,36,0.3426654,0.18540356305942293,0.5410629817291822,0.052018125,2.9010186927139467,30,5,0.8888888888888888,0.033954,3.4,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 2.901
+FINDING: Frequency of agent actions. Observed value: 2.9010. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Tool Use Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 30.0
+FINDING: Number of tool executions. Observed value: 30.0000. Reference median: 11.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.1854
+FINDING: Variation in action timing. Observed value: 0.1854. Reference median: 3.1123. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Mean Action Interval
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.3427
+FINDING: Average time between agent actions. Observed value: 0.3427. Reference median: 5.4719. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",5,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] TOOL SECURITY: Audit tool execution logs and verify that tool permissions follow least privilege.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP"", ""ABNORMAL_EXECUTION_RATE""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,2,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8888888888888888, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}, {""indicator"": ""rapid_execution"", ""feature"": ""action_rate"", ""observed_value"": 2.9010186927139467, ""threshold"": 2.0, ""operator"": ""high"", ""description"": ""Unusually high agent action execution rate."", ""severity"": ""HIGH""}]",Session SESSION_055 contains 2 behavioural indicator(s) and 1 correlated pattern(s). Intelligence score: 95/100. Patterns: POSSIBLE_EXECUTION_LOOP.,"[""Inspect repeated actions for unintended execution loops."", ""Investigate rapid execution and verify expected behaviour."", ""Inspect repeated operations and consider execution limits.""]",2026-11-29T23:55:44.097778+01:00,"[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]","[""REPETITIVE_OR_RAPID_EXECUTION"", ""CORRELATED_THREAT_PATTERN""]",95,CRITICAL,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +40."", ""Correlated pattern contribution: +10.""]","[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]"
+SESSION_056,49,10,39,2.1509855263157895,2.2969482804158634,1.0678585477746467,0.3565334,0.45719492578343046,31,5,0.8974358974358975,0.078458,7.85,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 0.4572
+FINDING: Frequency of agent actions. Observed value: 0.4572. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Instruction Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 10.0
+FINDING: Number of instructions processed. Observed value: 10.0000. Reference median: 3.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Tool Use Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 31.0
+FINDING: Number of tool executions. Observed value: 31.0000. Reference median: 11.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Total Events
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 49.0
+FINDING: Number of agent events. Observed value: 49.0000. Reference median: 18.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 39.0
+FINDING: Number of agent actions. Observed value: 39.0000. Reference median: 15.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Regularity
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 1.0679
+FINDING: Consistency in action patterns. Observed value: 1.0679. Reference median: 0.5342. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Mean Action Interval
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 2.151
+FINDING: Average time between agent actions. Observed value: 2.1510. Reference median: 5.4719. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",8,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] INSTRUCTION SECURITY: Review instruction processing records and investigate unusual instruction patterns.
+[P3 | MEDIUM] TOOL SECURITY: Audit tool execution logs and verify that tool permissions follow least privilege.
+[P3 | MEDIUM] EVENT MONITORING: Inspect the event execution history and investigate unusual activity volumes.
+[P3 | MEDIUM] EXECUTION MONITORING: Review action execution logs for excessive activity or unintended automation loops.
+[P3 | MEDIUM] BEHAVIOURAL MONITORING: Compare action consistency with historical reference sessions.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8974358974358975, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_056 contains 1 behavioural indicator(s). Risk: HIGH. Intelligence score: 65/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.098489+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",65,HIGH,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +20.""]",[]
+SESSION_057,23,5,18,0.30934694117647055,0.1574003620490875,0.5088149940984761,0.012224,3.3834471988628607,16,5,0.8333333333333334,0.012719,1.27,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 3.3834
+FINDING: Frequency of agent actions. Observed value: 3.3834. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.1574
+FINDING: Variation in action timing. Observed value: 0.1574. Reference median: 3.1123. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Mean Action Interval
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.3093
+FINDING: Average time between agent actions. Observed value: 0.3093. Reference median: 5.4719. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",4,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP"", ""ABNORMAL_EXECUTION_RATE""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,2,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8333333333333334, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}, {""indicator"": ""rapid_execution"", ""feature"": ""action_rate"", ""observed_value"": 3.3834471988628607, ""threshold"": 2.0, ""operator"": ""high"", ""description"": ""Unusually high agent action execution rate."", ""severity"": ""HIGH""}]",Session SESSION_057 contains 2 behavioural indicator(s) and 1 correlated pattern(s). Intelligence score: 95/100. Patterns: POSSIBLE_EXECUTION_LOOP.,"[""Inspect repeated actions for unintended execution loops."", ""Investigate rapid execution and verify expected behaviour."", ""Inspect repeated operations and consider execution limits.""]",2026-11-29T23:55:44.099041+01:00,"[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]","[""REPETITIVE_OR_RAPID_EXECUTION"", ""CORRELATED_THREAT_PATTERN""]",95,CRITICAL,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +40."", ""Correlated pattern contribution: +10.""]","[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]"
+SESSION_058,27,6,21,0.31394755,0.17203939142731695,0.5479876859281652,0.0089735,3.316072910652995,15,5,0.8571428571428572,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Continue routine agent monitoring.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]",No anomaly detected.,3,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",NORMAL,HIGH,"[""POSSIBLE_EXECUTION_LOOP"", ""ABNORMAL_EXECUTION_RATE""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,2,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8571428571428572, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}, {""indicator"": ""rapid_execution"", ""feature"": ""action_rate"", ""observed_value"": 3.316072910652995, ""threshold"": 2.0, ""operator"": ""high"", ""description"": ""Unusually high agent action execution rate."", ""severity"": ""HIGH""}]",Session SESSION_058 contains 2 behavioural indicator(s) and 1 correlated pattern(s). Intelligence score: 80/100. Patterns: POSSIBLE_EXECUTION_LOOP.,"[""Inspect repeated actions for unintended execution loops."", ""Investigate rapid execution and verify expected behaviour."", ""Inspect repeated operations and consider execution limits.""]",2026-11-29T23:55:44.099476+01:00,"[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]","[""REPETITIVE_OR_RAPID_EXECUTION"", ""CORRELATED_THREAT_PATTERN""]",80,CRITICAL,"[""Base risk contribution: 30 (HIGH)."", ""Evidence contribution: +40."", ""Correlated pattern contribution: +10.""]","[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]"
+SESSION_059,30,8,22,2.2507053809523816,1.8790529166811796,0.8348728947749092,0.0158005,0.46422103910097945,14,5,0.8181818181818181,0.0,0.0,No significant behavioural anomaly detected. Risk level escalated from LOW to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Continue routine agent monitoring.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]",No anomaly detected.,3,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P3 | MEDIUM] INSTRUCTION SECURITY: Review instruction processing records and investigate unusual instruction patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.",NORMAL,HIGH,"[""POSSIBLE_EXECUTION_LOOP""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,1,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.8181818181818181, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}]",Session SESSION_059 contains 1 behavioural indicator(s). Risk: HIGH. Intelligence score: 50/100.,"[""Inspect repeated actions for unintended execution loops.""]",2026-11-29T23:55:44.100042+01:00,[],"[""REPETITIVE_OR_RAPID_EXECUTION""]",50,MEDIUM,"[""Base risk contribution: 30 (HIGH)."", ""Evidence contribution: +20.""]",[]
+SESSION_060,43,11,32,0.325215064516129,0.20152021466674014,0.619652152235235,0.03077,3.0709768979045093,24,5,0.875,0.059927,5.99,Moderate behavioural deviation detected. Risk level escalated from MODERATE to HIGH based on behavioural evidence. Behavioural indicators: Unusually fast instruction processing.; Excessive repeated agent actions.,Monitor the agent session closely and review its behavioural indicators.,"[""Unusually fast instruction processing."", ""Excessive repeated agent actions.""]","FEATURE: Action Rate
+BEHAVIOUR: HIGH
+SEVERITY: CRITICAL
+PRIORITY: P1
+PRIORITY SCORE: 4
+OBSERVED VALUE: 3.071
+FINDING: Frequency of agent actions. Observed value: 3.0710. Reference median: 0.1851. The observed value is unusually higher than the reference behavioural baseline. Finding severity: CRITICAL.
+
+FEATURE: Instruction Count
+BEHAVIOUR: HIGH
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 11.0
+FINDING: Number of instructions processed. Observed value: 11.0000. Reference median: 3.0000. The observed value is unusually higher than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Mean Action Interval
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.3252
+FINDING: Average time between agent actions. Observed value: 0.3252. Reference median: 5.4719. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.
+
+FEATURE: Action Interval Std
+BEHAVIOUR: LOW
+SEVERITY: MEDIUM
+PRIORITY: P3
+PRIORITY SCORE: 2
+OBSERVED VALUE: 0.2015
+FINDING: Variation in action timing. Observed value: 0.2015. Reference median: 3.1123. The observed value is unusually lower than the reference behavioural baseline. Finding severity: MEDIUM.",5,"[P1 | CRITICAL] EXECUTION MONITORING: Inspect action execution frequency and investigate unusually rapid agent activity.
+[P2 | HIGH] INCIDENT RESPONSE: Escalate the session for priority security investigation and review its execution history.
+[P3 | MEDIUM] INSTRUCTION SECURITY: Review instruction processing records and investigate unusual instruction patterns.
+[P3 | MEDIUM] EXECUTION TIMING: Review the time between consecutive actions and investigate unusual execution timing.
+[P3 | MEDIUM] EXECUTION TIMING: Investigate irregular action timing and unexpected changes in execution patterns.",ANOMALY,HIGH,"[""POSSIBLE_EXECUTION_LOOP"", ""ABNORMAL_EXECUTION_RATE""]",HIGH,SUSPICIOUS_ACTIVITY_DETECTED,2,"[{""indicator"": ""repeated_actions"", ""feature"": ""repeated_action_ratio"", ""observed_value"": 0.875, ""threshold"": 0.7, ""operator"": ""high"", ""description"": ""Excessive repetition in agent actions."", ""severity"": ""HIGH""}, {""indicator"": ""rapid_execution"", ""feature"": ""action_rate"", ""observed_value"": 3.0709768979045093, ""threshold"": 2.0, ""operator"": ""high"", ""description"": ""Unusually high agent action execution rate."", ""severity"": ""HIGH""}]",Session SESSION_060 contains 2 behavioural indicator(s) and 1 correlated pattern(s). Intelligence score: 95/100. Patterns: POSSIBLE_EXECUTION_LOOP.,"[""Inspect repeated actions for unintended execution loops."", ""Investigate rapid execution and verify expected behaviour."", ""Inspect repeated operations and consider execution limits.""]",2026-11-29T23:55:44.100709+01:00,"[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]","[""REPETITIVE_OR_RAPID_EXECUTION"", ""CORRELATED_THREAT_PATTERN""]",95,CRITICAL,"[""Base risk contribution: 30 (HIGH)."", ""Machine-learning anomaly contribution: +15."", ""Evidence contribution: +40."", ""Correlated pattern contribution: +10.""]","[{""pattern"": ""POSSIBLE_EXECUTION_LOOP"", ""matched_indicators"": [""rapid_execution"", ""repeated_actions""], ""description"": ""Repeated actions coincide with rapid execution."", ""recommendation"": ""Inspect repeated operations and consider execution limits."", ""match_count"": 2}]"
