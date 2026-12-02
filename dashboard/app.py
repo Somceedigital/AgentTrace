@@ -218,43 +218,42 @@ def initialize_database():
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS incidents (
-
                 session_id TEXT PRIMARY KEY,
-
                 incident_status TEXT NOT NULL DEFAULT 'OPEN',
-
                 analyst_name TEXT DEFAULT '',
-
                 analyst_notes TEXT DEFAULT '',
-
                 resolution_summary TEXT DEFAULT '',
-
                 created_at TEXT NOT NULL,
-
                 updated_at TEXT NOT NULL,
-
-                resolved_at TEXT DEFAULT ''
-
+                resolved_at TEXT DEFAULT '',
+                is_current INTEGER NOT NULL DEFAULT 1
             )
             """
         )
 
+        # Migrate databases created by earlier AgentTrace versions.
+        columns = {
+            row["name"]
+            for row in conn.execute(
+                "PRAGMA table_info(incidents)"
+            ).fetchall()
+        }
+
+        if "is_current" not in columns:
+            conn.execute(
+                "ALTER TABLE incidents "
+                "ADD COLUMN is_current INTEGER NOT NULL DEFAULT 1"
+            )
+
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS incident_audit (
-
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-
                 session_id TEXT NOT NULL,
-
                 action TEXT NOT NULL,
-
                 analyst_name TEXT DEFAULT '',
-
                 details TEXT DEFAULT '',
-
                 timestamp TEXT NOT NULL
-
             )
             """
         )
@@ -302,38 +301,55 @@ def record_audit(
 def synchronize_incidents(data):
 
     """
-    Create an incident record for each detected anomaly
-    or HIGH/CRITICAL security finding.
+    Reconcile incident records against the current report.
 
-    Existing analyst updates are preserved.
+    Current qualifying sessions are marked is_current=1.
+    Old/non-qualifying records remain in SQLite as history,
+    but are excluded from current incident counts and views.
+    Analyst status, notes, and resolution are never overwritten.
     """
 
-    relevant = data[
-        (
-            data["anomaly_label"] == "ANOMALY"
+    required = {"session_id", "anomaly_label", "risk_level"}
+    missing = required - set(data.columns)
+
+    if missing:
+        raise ValueError(
+            "Cannot synchronize incidents; report is missing: "
+            + ", ".join(sorted(missing))
         )
-        |
-        (
-            data["risk_level"].isin(
-                ["CRITICAL", "HIGH"]
-            )
-        )
-    ]
+
+    normalized = data.copy()
+    normalized["session_id"] = (
+        normalized["session_id"].fillna("").astype(str).str.strip()
+    )
+    normalized["anomaly_label"] = (
+        normalized["anomaly_label"].fillna("").astype(str).str.upper().str.strip()
+    )
+    normalized["risk_level"] = (
+        normalized["risk_level"].fillna("").astype(str).str.upper().str.strip()
+    )
+
+    relevant = normalized[
+        (normalized["anomaly_label"] == "ANOMALY")
+        | (normalized["risk_level"].isin(["HIGH", "CRITICAL"]))
+    ].drop_duplicates("session_id", keep="last")
+
+    now = utc_now()
 
     with get_connection() as conn:
 
+        # Mark records from previous report versions as historical first.
+        conn.execute("UPDATE incidents SET is_current = 0")
+
         for _, row in relevant.iterrows():
 
-            session_id = str(row["session_id"])
+            session_id = row["session_id"]
 
-            now = utc_now()
+            if not session_id or session_id == "UNKNOWN":
+                continue
 
             existing = conn.execute(
-                """
-                SELECT session_id
-                FROM incidents
-                WHERE session_id = ?
-                """,
+                "SELECT session_id FROM incidents WHERE session_id = ?",
                 (session_id,),
             ).fetchone()
 
@@ -342,55 +358,65 @@ def synchronize_incidents(data):
                 conn.execute(
                     """
                     INSERT INTO incidents (
-                        session_id,
-                        incident_status,
-                        created_at,
-                        updated_at
+                        session_id, incident_status, created_at,
+                        updated_at, is_current
                     )
-                    VALUES (?, 'OPEN', ?, ?)
+                    VALUES (?, 'OPEN', ?, ?, 1)
                     """,
-                    (
-                        session_id,
-                        now,
-                        now,
-                    ),
+                    (session_id, now, now),
                 )
 
                 conn.execute(
                     """
                     INSERT INTO incident_audit (
-                        session_id,
-                        action,
-                        analyst_name,
-                        details,
-                        timestamp
+                        session_id, action, analyst_name, details, timestamp
                     )
-                    VALUES (?, ?, ?, ?, ?)
+                    VALUES (?, 'INCIDENT_CREATED', 'SYSTEM', ?, ?)
                     """,
                     (
                         session_id,
-                        "INCIDENT_CREATED",
-                        "SYSTEM",
-                        "Incident generated from AgentTrace threat analysis.",
+                        "Incident generated because the current report "
+                        "identified an anomaly or HIGH/CRITICAL risk.",
                         now,
                     ),
+                )
+
+            else:
+                # Reactivate existing record without resetting analyst status.
+                conn.execute(
+                    """
+                    UPDATE incidents
+                    SET is_current = 1
+                    WHERE session_id = ?
+                    """,
+                    (session_id,),
                 )
 
         conn.commit()
 
 
-def get_incident(session_id):
+def get_incident(session_id, current_only=True):
 
     with get_connection() as conn:
 
-        result = conn.execute(
-            """
-            SELECT *
-            FROM incidents
-            WHERE session_id = ?
-            """,
-            (session_id,),
-        ).fetchone()
+        if current_only:
+            result = conn.execute(
+                """
+                SELECT *
+                FROM incidents
+                WHERE session_id = ? AND is_current = 1
+                """,
+                (session_id,),
+            ).fetchone()
+        else:
+            result = conn.execute(
+                """
+                SELECT *
+                FROM incidents
+                WHERE session_id = ?
+                """,
+                (session_id,),
+            ).fetchone()
 
     return dict(result) if result else None
 
@@ -403,35 +429,47 @@ def update_incident(
     resolution,
 ):
 
+    status = str(status).strip().upper()
+
+    if status not in STATUS_OPTIONS:
+        raise ValueError(f"Unsupported incident status: {status}")
+
     now = utc_now()
-
-    previous = get_incident(session_id)
-
-    old_status = (
-        previous["incident_status"]
-        if previous
-        else "OPEN"
-    )
-
-    resolved_at = ""
-
-    if status in ["RESOLVED", "FALSE_POSITIVE"]:
-        resolved_at = now
+    closed_statuses = {"RESOLVED", "FALSE_POSITIVE"}
 
     with get_connection() as conn:
+
+        previous = conn.execute(
+            "SELECT * FROM incidents WHERE session_id = ?",
+            (session_id,),
+        ).fetchone()
+
+        if previous is None:
+            raise ValueError(
+                f"No incident record exists for session {session_id}."
+            )
+
+        previous = dict(previous)
+        old_status = previous["incident_status"]
+
+        if status in closed_statuses:
+            resolved_at = previous.get("resolved_at") or now
+        elif old_status in closed_statuses:
+            # Reopened: clear the current resolution timestamp.
+            # The previous closure remains documented in the audit trail.
+            resolved_at = ""
+        else:
+            resolved_at = previous.get("resolved_at") or ""
 
         conn.execute(
             """
             UPDATE incidents
-
-            SET
-                incident_status = ?,
+            SET incident_status = ?,
                 analyst_name = ?,
                 analyst_notes = ?,
                 resolution_summary = ?,
                 updated_at = ?,
                 resolved_at = ?
-
             WHERE session_id = ?
             """,
             (
@@ -445,40 +483,48 @@ def update_incident(
             ),
         )
 
-        conn.commit()
+        if old_status != status:
+            conn.execute(
+                """
+                INSERT INTO incident_audit (
+                    session_id, action, analyst_name, details, timestamp
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    session_id,
+                    f"STATUS_CHANGED: {old_status} -> {status}",
+                    analyst,
+                    resolution or notes,
+                    now,
+                ),
+            )
 
-    if old_status != status:
-
-        record_audit(
-            session_id,
-            f"STATUS_CHANGED: {old_status} -> {status}",
-            analyst,
-            resolution or notes,
+        conn.execute(
+            """
+            INSERT INTO incident_audit (
+                session_id, action, analyst_name, details, timestamp
+            )
+            VALUES (?, 'INVESTIGATION_UPDATED', ?, ?, ?)
+            """,
+            (session_id, analyst, notes, now),
         )
 
-    record_audit(
-        session_id,
-        "INVESTIGATION_UPDATED",
-        analyst,
-        notes,
-    )
+        # One transaction commits status, notes, resolution and audit events.
+        conn.commit()
 
 
-def get_all_incidents():
+def get_all_incidents(current_only=False):
+
+    query = "SELECT * FROM incidents"
+    if current_only:
+        query += " WHERE is_current = 1"
+    query += " ORDER BY updated_at DESC"
 
     with get_connection() as conn:
+        rows = conn.execute(query).fetchall()
 
-        rows = conn.execute(
-            """
-            SELECT *
-            FROM incidents
-            ORDER BY updated_at DESC
-            """
-        ).fetchall()
-
-    return pd.DataFrame(
-        [dict(row) for row in rows]
-    )
+    return pd.DataFrame([dict(row) for row in rows])
 
 
 def get_audit_history(session_id):
@@ -902,7 +948,7 @@ if not threat_df.empty:
 
 synchronize_incidents(df)
 
-incident_records = get_all_incidents()
+incident_records = get_all_incidents(current_only=True)
 
 if not incident_records.empty:
 
@@ -1055,8 +1101,10 @@ urgent = int(
     (df["investigation_priority"] == "URGENT").sum()
 )
 
-open_incidents = int(
-    (df["incident_status"] == "OPEN").sum()
+active_incidents = int(
+    df["incident_status"].isin(
+        ["OPEN", "ACKNOWLEDGED", "INVESTIGATING"]
+    ).sum()
 )
 
 investigating = int(
@@ -1087,31 +1135,37 @@ metrics = st.columns(6)
 metrics[0].metric(
     "Sessions monitored",
     f"{total:,}",
+    help="Number of sessions in the currently loaded risk report.",
 )
 
 metrics[1].metric(
     "Anomalies detected",
     f"{anomalies:,}",
+    help="Sessions flagged by the anomaly detector. A flag is a review signal, not proof of malicious activity.",
 )
 
 metrics[2].metric(
     "Critical threats",
     f"{critical:,}",
+    help="Sessions classified CRITICAL by the risk classifier; validate findings during investigation.",
 )
 
 metrics[3].metric(
     "Urgent investigations",
     f"{urgent:,}",
+    help="Sessions assigned URGENT investigation priority by the threat investigation report.",
 )
 
 metrics[4].metric(
-    "Open incidents",
-    f"{open_incidents:,}",
+    "Active incidents",
+    f"{active_incidents:,}",
+    help="Current qualifying incidents in OPEN, ACKNOWLEDGED, or INVESTIGATING status.",
 )
 
 metrics[5].metric(
     "Resolved incidents",
     f"{resolved:,}",
+    help="Current qualifying incidents marked RESOLVED or FALSE_POSITIVE.",
 )
 
 
@@ -1361,12 +1415,23 @@ else:
         ordered["session_id"].astype(str) == selected_id
     ].iloc[0]
 
-    incident = get_incident(selected_id)
+    incident = get_incident(selected_id, current_only=True)
+
+    incident_status = str(row["incident_status"]).upper()
+
+    if incident_status == "RESOLVED":
+        banner_title = "INCIDENT RESOLVED"
+    elif incident_status == "INVESTIGATING":
+        banner_title = "ACTIVE INVESTIGATION"
+    elif incident_status == "OPEN":
+        banner_title = "OPEN INCIDENT"
+    else:
+        banner_title = "INCIDENT STATUS"
 
     st.markdown(
         f"""
         <div class="incident-banner">
-            <strong>ACTIVE INVESTIGATION</strong><br>
+           <strong>{banner_title}</strong><br>
             Session: {selected_id}<br>
             Risk: {row['risk_level']} |
             Priority: {row['investigation_priority']} |
@@ -1753,18 +1818,70 @@ else:
 
         else:
 
-            st.dataframe(
-                history[
-                    [
-                        "timestamp",
-                        "action",
-                        "analyst_name",
-                        "details",
-                    ]
-                ],
-                width="stretch",
-                hide_index=True,
+           history_display = history[
+    [
+        "timestamp",
+        "action",
+        "analyst_name",
+        "details",
+    ]
+].copy()
+
+# Make timestamps easier to read
+history_display["timestamp"] = (
+    pd.to_datetime(
+        history_display["timestamp"],
+        errors="coerce",
+    )
+    .dt.strftime("%Y-%m-%d %H:%M:%S")
+)
+
+st.dataframe(
+    history_display,
+    width="stretch",
+    hide_index=True,
+    column_config={
+        "timestamp": st.column_config.TextColumn(
+            "Timestamp (UTC)",
+            width="medium",
+        ),
+        "action": st.column_config.TextColumn(
+            "Action",
+            width="medium",
+        ),
+        "analyst_name": st.column_config.TextColumn(
+            "Analyst",
+            width="small",
+        ),
+        "details": st.column_config.TextColumn(
+            "Details",
+            width="large",
+        ),
+    },
+)
+
+# Allow the analyst to read the complete event details
+with st.expander("Read full audit event details"):
+
+    for _, event in history.iterrows():
+
+        st.markdown(
+            f"**{event.get('action', 'Audit event')}**"
+        )
+
+        st.caption(
+            f"Timestamp: {event.get('timestamp', '')} | "
+            f"Analyst: {event.get('analyst_name', '')}"
+        )
+
+        st.write(
+            event.get(
+                "details",
+                "No additional details recorded.",
             )
+        )
+
+        st.divider()
 
     # Raw data
 
@@ -1794,10 +1911,16 @@ else:
 st.divider()
 
 st.markdown(
-    "### 📋 Incident management overview"
+    "### 📋 Current incident management overview"
 )
 
-all_incidents = get_all_incidents()
+all_incidents = get_all_incidents(current_only=True)
+
+st.caption(
+    "Only sessions currently flagged as ANOMALY or HIGH/CRITICAL risk "
+    "appear here. Records from earlier reports remain in the incident "
+    "register as history and do not inflate current KPIs."
+)
 
 if all_incidents.empty:
 
@@ -1864,11 +1987,13 @@ with d2:
 
 with d3:
 
-    if not all_incidents.empty:
+    incident_register = get_all_incidents()
+
+    if not incident_register.empty:
 
         st.download_button(
             "Download incident register",
-            all_incidents.to_csv(
+            incident_register.to_csv(
                 index=False
             ).encode("utf-8"),
             "agenttrace_incident_register.csv",
