@@ -1,0 +1,48 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Git
+.git/
+.github/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup directories
+AgentTrace_pre_deployment_backup_*/
+
+# Local inspection and migration utilities
+inspect_neon.py
+inspect_schema.py
+migrate_sqlite_to_neon.py
+test_neon_persistence.py
+
+# Generated reports
+evaluation/holdout_predictions.csv
+data/processed/risk_report.csv
+data/processed/threat_investigation_report.csv

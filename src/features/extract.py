@@ -183,10 +183,34 @@ def extract_features(events: list[dict]) -> dict:
 
     # Count tool invocation events by event type.
     # Missing tool names do not reduce this count.
-    tool_use_count = int(
+    explicit_tool_events = (
         actions["event_type"]
         .isin(TOOL_INVOCATION_EVENTS)
-        .sum()
+    )
+
+    if "tool" in actions.columns:
+        identified_tool_events = (
+            actions["tool"]
+            .astype("string")
+            .str.strip()
+            .notna()
+            &
+            actions["tool"]
+            .astype("string")
+            .str.strip()
+            .ne("")
+        )
+    else:
+        identified_tool_events = pd.Series(
+            False,
+            index=actions.index,
+        )
+
+    tool_use_count = int(
+        (
+            explicit_tool_events
+            | identified_tool_events
+        ).sum()
     )
 
     # Count distinct identified tool names.

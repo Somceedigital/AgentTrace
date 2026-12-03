@@ -299,6 +299,7 @@ def normalise_intelligence_fields(data):
         ],
         "intelligence_level": [
             "threat_level",
+            "threat_intelligence_level",
         ],
         "behavioural_profile": [
             "behavioral_profile",
