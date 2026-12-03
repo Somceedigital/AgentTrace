@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b1220"/>
+    <stop offset="1" stop-color="#111c2e"/>
+  </linearGradient>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+    <path d="M1 1 L10 6 L1 11" fill="none" stroke="#8ba7c4" stroke-width="2"/>
+  </marker>
+  <style>
+    .title{font:bold 38px Arial;fill:#f4f8fc}
+    .sub{font:16px Arial;fill:#a9bfd3}
+    .section{font:bold 17px Arial;fill:#91abc3}
+    .box{fill:#142338;stroke:#31506d;stroke-width:2;rx:18}
+    .green{fill:#152b31;stroke:#36736b;stroke-width:2;rx:18}
+    .purple{fill:#30283a;stroke:#80659a;stroke-width:2;rx:18}
+    .heading{font:bold 20px Arial;fill:#f1f6fb}
+    .text{font:15px Arial;fill:#b8cad9}
+    .line{fill:none;stroke:#8ba7c4;stroke-width:2.5;marker-end:url(#arrow)}
+  </style>
+</defs>
+
+<rect width="1600" height="1050" fill="url(#bg)"/>
+
+<text x="72" y="75" class="title">AgentTrace 3.0</text>
+<text x="72" y="108" class="sub">AI Agent Security Operations Centre · System Architecture</text>
+
+<text x="72" y="174" class="section">1. DATA INPUT &amp; FEATURE ENGINEERING</text>
+
+<rect x="72" y="198" width="270" height="155" class="box"/>
+<text x="98" y="250" class="heading">Agent Event Data</text>
+<text x="98" y="285" class="text">Synthetic / recorded events</text>
+<text x="98" y="315" class="text">JSONL · Session activity</text>
+
+<path d="M342 275 H395" class="line"/>
+
+<rect x="405" y="198" width="330" height="155" class="box"/>
+<text x="432" y="250" class="heading">Feature Extraction</text>
+<text x="432" y="285" class="text">src/features/extract.py</text>
+<text x="432" y="315" class="text">Behavioural metrics</text>
+
+<path d="M735 275 H788" class="line"/>
+
+<rect x="798" y="198" width="300" height="155" class="box"/>
+<text x="825" y="250" class="heading">Processed Features</text>
+<text x="825" y="285" class="text">features.csv</text>
+<text x="825" y="315" class="text">Structured model input</text>
+
+<path d="M1098 275 H1151" class="line"/>
+
+<rect x="1161" y="198" width="365" height="155" class="purple"/>
+<text x="1188" y="250" class="heading">Anomaly Detection</text>
+<text x="1188" y="285" class="text">Isolation Forest</text>
+<text x="1188" y="315" class="text">Anomaly scores and labels</text>
+
+<text x="72" y="420" class="section">2. SECURITY INTELLIGENCE</text>
+
+<path d="M1344 353 V390 H237 V452" class="line"/>
+
+<rect x="72" y="452" width="330" height="155" class="purple"/>
+<text x="99" y="510" class="heading">Risk Classification</text>
+<text x="99" y="550" class="text">LOW · MEDIUM · HIGH · CRITICAL</text>
+
+<rect x="440" y="452" width="330" height="155" class="purple"/>
+<text x="467" y="510" class="heading">Threat Investigation</text>
+<text x="467" y="550" class="text">Evidence and explanations</text>
+
+<rect x="808" y="452" width="330" height="155" class="purple"/>
+<text x="835" y="510" class="heading">Security Recommendations</text>
+<text x="835" y="550" class="text">Risk-aware guidance</text>
+
+<rect x="1176" y="452" width="350" height="155" class="box"/>
+<text x="1203" y="510" class="heading">Predictions &amp; Reports</text>
+<text x="1203" y="550" class="text">Risk and threat reports</text>
+
+<path d="M237 607 V650 H482 V710" class="line"/>
+<path d="M605 607 V710" class="line"/>
+<path d="M973 607 V650 H605 V710" class="line"/>
+
+<text x="72" y="684" class="section">3. OPERATIONS &amp; PERSISTENCE</text>
+
+<rect x="72" y="710" width="820" height="190" class="green"/>
+<text x="105" y="770" class="heading">Streamlit Security Operations Dashboard</text>
+<text x="105" y="810" class="text">Monitoring · Anomaly queue · Session investigation</text>
+<text x="105" y="845" class="text">Incident management · Audit history · Report exports</text>
+
+<path d="M892 805 H942" class="line"/>
+
+<rect x="952" y="710" width="574" height="190" class="box"/>
+<text x="985" y="770" class="heading">Persistent Storage</text>
+<text x="985" y="815" class="text">Neon PostgreSQL</text>
+<text x="985" y="850" class="text">SQLite fallback / local</text>
+
+<text x="72" y="956" class="section">4. CONTAINERISED DEPLOYMENT</text>
+
+<rect x="72" y="975" width="1454" height="55" rx="14" fill="#142338" stroke="#31506d"/>
+<text x="105" y="1010" class="heading">Docker Image</text>
+<path d="M270 1002 H355" class="line"/>
+<text x="385" y="1010" class="text">GitHub Container Registry (GHCR)</text>
+<path d="M720 1002 H805" class="line"/>
+<text x="835" y="1010" class="text">Render Hosting</text>
+<path d="M1050 1002 H1135" class="line"/>
+<text x="1165" y="1010" class="text">Public Dashboard</text>
+
+</svg>
