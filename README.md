@@ -2,6 +2,10 @@
 
 # 🛡️ AgentTrace 3.0
 
+<p align="center">
+  <img src="assets/agenttrace-dashboard.webp" alt="AgentTrace 3.0 Security Operations Dashboard" width="100%">
+</p>
+
 ### AI Agent Security Operations Centre
 
 **Detect. Investigate. Manage. Audit.**
