@@ -1,201 +1,289 @@
-# AgentTrace 3.0
+<div align="center">
+
+# 🛡️ AgentTrace 3.0
+
 ### AI Agent Security Operations Centre
 
-AgentTrace is an AI Agent Security Operations Centre designed to monitor agent behaviour, detect suspicious activity, investigate behavioural anomalies, and manage security incidents.
+**Detect. Investigate. Manage. Audit.**
 
-The project demonstrates how behavioural analytics and machine learning can help identify potentially unsafe or abnormal AI agent execution patterns and support structured security investigation.
+An AI-agent security monitoring dashboard that analyses agent-session behaviour, identifies suspicious patterns, prioritises sessions by risk, and supports structured incident investigation.
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?logo=render&logoColor=white)](https://agenttrace-y2lq.onrender.com)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+
+**Live application:** https://agenttrace-y2lq.onrender.com  
+**Source code:** https://github.com/Somceedigital/AgentTrace
+
+</div>
 
 ---
 
-## Problem Statement
+## Table of Contents
 
-As AI agents become capable of performing more actions and interacting with tools, monitoring their behaviour becomes increasingly important.
+- Overview
+- Problem
+- Solution
+- Key Features
+- How It Works
+- Technology Stack
+- Architecture
+- Project Structure
+- Live Demo
+- Run Locally
+- Database Configuration
+- Evaluation and Limitations
+- Roadmap
+- Author
 
-An agent may exhibit suspicious behavioural patterns such as:
+## Overview
 
-- Repeated or excessive actions
-- Unusually high action rates
-- Irregular execution intervals
-- Potential execution loops
-- Abnormal tool usage patterns
+AI agents can execute sequences of actions, use tools, and interact with digital systems. Their activity needs to be observable so that unusual behaviour can be identified and reviewed.
 
-Without behavioural monitoring, these patterns may be difficult to identify, investigate, and document.
+AgentTrace 3.0 is a prototype AI Agent Security Operations Centre designed to help security analysts examine agent-session behaviour. It combines behavioural feature extraction, machine-learning-based anomaly detection, risk classification, investigation workflows, incident management, and audit history in one dashboard.
+
+The application is deployed on Render and uses Neon PostgreSQL for persistent incident and audit records when `DATABASE_URL` is configured. SQLite is available as a local fallback.
+
+## Problem
+
+As AI agents become more capable and autonomous, unusual execution patterns can be difficult to spot by reviewing activity manually.
+
+Examples include:
+
+- Repeated or excessive actions.
+- Unusually high action rates.
+- Irregular action timing.
+- Potential execution loops.
+- Abnormal tool-use patterns.
+
+Without structured monitoring, analysts may struggle to identify suspicious sessions, understand why they were flagged, and document investigation decisions.
 
 ## Solution
 
-AgentTrace provides a security monitoring dashboard that analyses agent session behaviour, assigns risk levels, highlights suspicious sessions, and supports incident investigation.
+AgentTrace analyses behavioural indicators from agent-session event data. It uses an Isolation Forest anomaly-detection model to flag sessions that differ from expected behaviour, then applies risk classification and investigation workflows to help analysts prioritise and document their review.
 
-It combines behavioural feature extraction, machine-learning-based anomaly detection, risk classification, and an incident management workflow in a single application.
+AgentTrace is intended to support human investigation. A flagged session is an indicator for review, not proof that an agent is malicious.
 
 ## Key Features
 
-### Behavioural Anomaly Detection
-- Extracts behavioural features from agent session events.
-- Uses an Isolation Forest model to identify anomalous behaviour.
-- Calculates behavioural anomaly scores.
-- Identifies sessions that deviate from expected patterns.
+### 1. Behavioural Anomaly Detection
 
-### Risk Classification
-- Classifies suspicious sessions by risk severity.
-- Uses behavioural indicators such as action rate and repeated action ratio.
-- Supports prioritisation of sessions for investigation.
+- Extracts behavioural features from agent-session events.
+- Uses an Isolation Forest model to identify anomalous sessions.
+- Calculates anomaly scores to support review.
+- Highlights sessions whose behaviour differs from the observed baseline.
 
-### Security Operations Dashboard
-- Displays session and anomaly overview metrics.
-- Provides visual summaries of detected anomalies.
-- Presents suspicious sessions in an investigation queue.
-- Helps analysts identify sessions requiring attention.
+### 2. Risk Classification and Prioritisation
 
-### Investigation Centre
-- Displays behavioural evidence for selected sessions.
-- Highlights suspicious execution patterns.
-- Supports investigation of potential abnormal activity.
+- Classifies sessions by risk severity.
+- Uses indicators such as action rate and repeated-action ratio.
+- Presents suspicious sessions in a prioritised investigation queue.
 
-### Incident Management
-- Supports incident status tracking.
-- Allows analysts to record investigation notes.
-- Maintains incident information using SQLite.
-- Demonstrates incident progression through investigation and resolution.
+### 3. Security Operations Dashboard
 
-### Audit History and Reporting
-- Records incident workflow activity.
-- Supports review of investigation history.
-- Provides downloadable security and incident reports.
+- Summarises session counts and anomaly metrics.
+- Visualises risk classifications and incident-status distribution.
+- Provides filters for risk level, detection result, incident status, and session search.
 
----
+### 4. Security Investigation Centre
+
+- Allows an analyst to select a session for investigation.
+- Presents behavioural evidence and identified threat categories.
+- Shows risk classification, anomaly result, and investigation priority.
+- Provides supporting feature and recommendation views.
+
+### 5. Incident Management
+
+- Records analyst names and investigation notes.
+- Supports incident-status updates, including investigation and resolution.
+- Stores incident details and timestamps.
+
+### 6. Audit History and Reports
+
+- Records incident creation and investigation updates.
+- Tracks status changes and analyst activity.
+- Provides downloadable risk, threat, and incident-register reports.
+
+## How It Works
+
+1. **Session data:** AgentTrace reads the available agent-session event dataset.
+2. **Feature extraction:** Behavioural indicators are calculated from session events.
+3. **Anomaly detection:** The Isolation Forest model identifies sessions that differ from the learned behavioural pattern.
+4. **Risk classification:** Suspicious sessions are assigned risk levels and investigation priorities.
+5. **Investigation:** An analyst reviews the session evidence and records findings.
+6. **Incident management:** The analyst updates the incident status and records a resolution summary when appropriate.
+7. **Audit trail:** Investigation actions and status changes are recorded for later review.
 
 ## Technology Stack
 
-| Technology | Purpose |
+| Technology | Role |
 |---|---|
 | Python | Core application and data processing |
-| Pandas | Data manipulation and analysis |
+| Pandas | Data manipulation and behavioural analysis |
 | NumPy | Numerical operations |
-| Scikit-learn | Machine learning and anomaly detection |
-| Isolation Forest | Behavioural anomaly detection |
+| Scikit-learn | Machine-learning anomaly detection |
+| Isolation Forest | Unsupervised anomaly-detection algorithm |
 | Streamlit | Interactive security dashboard |
 | Plotly | Data visualisation |
-| SQLite | Incident data persistence |
+| PostgreSQL (Neon) | Persistent incident and audit storage |
+| SQLite | Local database fallback |
+| Docker | Application containerisation |
+| Render | Hosted application deployment |
 
----
+## Architecture
 
-## Project Architecture
+```text
+Agent-session event data
+          |
+          v
+Behavioural feature extraction
+          |
+          v
+Isolation Forest anomaly detection
+          |
+          v
+Risk classification and prioritisation
+          |
+          v
+Streamlit Security Operations Dashboard
+          |
+          +-------------------------------+
+          |                               |
+          v                               v
+Security investigation              Incident management
+          |                               |
+          +---------------+---------------+
+                          |
+                          v
+                   Audit history
+                          |
+                          v
+             Neon PostgreSQL / SQLite
+```
 
-The project is organised into modules for behavioural feature extraction, model development, evaluation, dashboard functionality, and testing.
+## Project Structure
+
+The repository is organised into the following main areas:
 
 ```text
 AgentTrace/
-│
 ├── .streamlit/
 ├── dashboard/
 │   └── app.py
-│
 ├── data/
 │   ├── raw/
 │   ├── processed/
 │   └── evaluation/
-│
 ├── evaluation/
 │   ├── evaluate_holdout.py
 │   └── inspect_false_positives.py
-│
 ├── src/
 │   ├── features/
 │   │   ├── extract.py
 │   │   └── generate_synthetic_data.py
-│   │
 │   ├── models/
 │   │   ├── train.py
 │   │   ├── predict.py
 │   │   ├── risk_classifier.py
 │   │   ├── explain.py
 │   │   └── threat_investigator.py
-│   │
 │   └── main.py
-│
 ├── tests/
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-*Note: This is a simplified view of the project structure.*
+This is a simplified view of the repository. Additional deployment and configuration files may be present.
 
----
+## Live Demo
 
-## Installation and Setup
+**Open AgentTrace:** https://agenttrace-y2lq.onrender.com
+
+The deployed demonstration includes:
+
+1. Security posture overview.
+2. Threat intelligence visualisations.
+3. Prioritised investigation queue.
+4. Behavioural evidence and threat categories.
+5. Incident management workspace.
+6. Incident audit history.
+7. Security and incident report exports.
+
+> **Hosting note:** The application is hosted on Render's free instance. The service may spin down after inactivity, so the first request after a period of inactivity can take longer to load.
+
+## Run Locally
 
 ### Prerequisites
 
-- Python 3.10 or a compatible Python version
-- Git
-- Visual Studio Code or another Python development environment
+- Python 3.10 or later.
+- Git.
+- A terminal or PowerShell.
+- The project dependencies listed in `requirements.txt`.
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Somceedigital/AgentTrace.git
-```
-
-Navigate into the project directory:
-
-```bash
 cd AgentTrace
 ```
 
 ### 2. Create a virtual environment
 
-For Windows PowerShell:
+**Windows PowerShell**
 
 ```powershell
 python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-Activate the environment:
+**macOS / Linux**
 
-```powershell
-.\.venv\Scripts\Activate.ps1
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
 ### 3. Install dependencies
 
-```powershell
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Run the dashboard
+### 4. Configure the database
+
+For local use, the application can use its SQLite fallback. To use PostgreSQL, configure the `DATABASE_URL` environment variable with your own PostgreSQL connection string.
+
+**PowerShell (current terminal session):**
 
 ```powershell
+$env:DATABASE_URL = "postgresql://USERNAME:PASSWORD@HOST/DATABASE?sslmode=require"
+```
+
+Do not commit real credentials or `.env` files to GitHub.
+
+### 5. Start the dashboard
+
+```bash
 streamlit run dashboard/app.py
 ```
 
-Streamlit will provide a local URL in the terminal. Open that URL in your browser to access the AgentTrace dashboard.
+Open the local URL printed in the terminal by Streamlit.
 
----
+## Database Configuration
 
-## Behavioural Analysis
+AgentTrace supports two database modes:
 
-AgentTrace extracts behavioural indicators from agent session events, including:
+- **PostgreSQL:** When `DATABASE_URL` is configured, the application uses PostgreSQL. The deployed instance is configured to use Neon PostgreSQL for incident and audit persistence.
+- **SQLite fallback:** When `DATABASE_URL` is not configured, the application uses SQLite for local operation.
 
-- Total events
-- Instruction and action counts
-- Action interval statistics
-- Action rate
-- Tool usage
-- Repeated action ratio
-- Behavioural regularity
+For hosted deployment, set `DATABASE_URL` in the hosting provider's environment-variable settings. Keep the connection string private and never place it in source code, screenshots, or public documentation.
 
-These features are used to analyse session behaviour and identify patterns that may indicate anomalous execution.
+## Evaluation and Limitations
 
-The anomaly detection component uses Isolation Forest, while the risk classification and investigation components help interpret and prioritise suspicious sessions.
-
----
-
-## Validation and Evaluation
-
-AgentTrace was tested using a synthetic behavioural dataset and a holdout evaluation workflow.
-
-The initial holdout evaluation produced:
+The repository's initial holdout evaluation, using a small synthetic behavioural dataset, reported:
 
 | Metric | Result |
 |---|---:|
@@ -203,62 +291,40 @@ The initial holdout evaluation produced:
 | Suspicious holdout samples | 4 |
 | Suspicious false negatives in this holdout | 0 |
 
-The evaluation dataset was small and synthetic. These results demonstrate the project’s initial validation workflow, but they should not be interpreted as evidence of production-level detection performance.
+These are initial prototype results from a small synthetic evaluation set. They should not be interpreted as production-level detection performance or as evidence of generalisation to real-world agent traffic.
 
-Further evaluation using larger, realistic agent execution datasets is required.
+Current limitations:
 
----
+- Initial evaluation uses synthetic behavioural data.
+- The holdout dataset is small.
+- Detection performance needs validation against larger and more realistic agent-execution datasets.
+- Risk classifications support analyst review and do not replace human security judgement.
+- The current prototype is not a validated production security platform.
 
-## Project Demonstration
+## Roadmap
 
-The AgentTrace demonstration showcases:
+Potential next development steps include:
 
-1. The security overview dashboard
-2. Behavioural anomaly detection
-3. Suspicious session investigation
-4. Risk evidence and classification
-5. Incident status management
-6. Audit history
-7. Security and incident report exports
-
-**Demo video:** Add your final demonstration video link here if the hackathon requires a public video link.
-
----
-
-## Current Limitations
-
-- The project uses synthetic behavioural data for its initial evaluation.
-- The current evaluation dataset is small.
-- Anomaly detection results require further validation using real-world agent activity.
-- Risk classifications are intended to support investigation, not replace human security review.
-- The project is a hackathon prototype and has not been validated as a production security platform.
-
----
-
-## Future Improvements
-
-Potential future development includes:
-
-- Evaluation using larger and more realistic agent behaviour datasets
-- Integration with live agent execution logs
-- Improved anomaly explanation and investigation support
-- Expanded security monitoring and alerting
-- Additional model evaluation and performance testing
-
----
-
-## Hackathon Project
-
-AgentTrace 3.0 demonstrates an approach to AI agent security monitoring by combining behavioural anomaly detection, risk prioritisation, investigation workflows, and incident management.
-
-The goal is to make suspicious agent behaviour easier to identify, investigate, and document.
-
----
+- Integrating live agent execution logs and additional agent frameworks.
+- Evaluating detection performance on larger, realistic datasets.
+- Improving anomaly explanations and investigation recommendations.
+- Expanding alerting and monitoring capabilities.
+- Adding further model evaluation, testing, and security controls.
 
 ## Author
 
 **Somceedigital**
 
-GitHub: https://github.com/Somceedigital
+- GitHub: https://github.com/Somceedigital
+- Project: https://github.com/Somceedigital/AgentTrace
+- Live application: https://agenttrace-y2lq.onrender.com
 
-Project repository: https://github.com/Somceedigital/AgentTrace
+---
+
+<div align="center">
+
+**AgentTrace 3.0 — Making AI agent behaviour easier to detect, investigate, and audit.**
+
+Built as a hackathon project.
+
+</div>
